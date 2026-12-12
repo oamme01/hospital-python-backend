@@ -65,7 +65,7 @@ class Users(Base):
     first_name=Column(String(10),nullable=False)
     last_name=Column(String(10),nullable=False)
     user_name=Column(String(20),unique=True,nullable=False)
-    hashed_password=Column(String(30),nullable=False)
+    hashed_password=Column(String(255),nullable=False)
     role=Column(Enum(UserRole),nullable=False)
     email=Column(String(15),unique=True,nullable=False)
     phone=Column(String(15),unique=True,nullable=False)
