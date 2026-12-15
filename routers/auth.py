@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Depends,HTTPException,Path
 from starlette import status
 from datetime import timedelta,datetime,UTC
 from jose import jwt ,JWTError
@@ -139,6 +139,21 @@ async def read_all_admins(db:db_dependency):
     if not admins:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="no admins found")
     return admins
+
+@router.delete("/delete_admin/{admin_id}",status_code=200)
+async def delete_admin(db:db_dependency,admin_id:int=Path(gt=0)):
+    admin=db.query(Users).filter(Users.id == admin_id).first()
+    if not admin:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="admin not found")
+    db.delete(admin)
+    try:
+        db.commit()
+    except IntegrityError:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT,detail="can not delete admin")
+    return {'message':'admin is deleted successfully'}
+    
+    
+
     
 
     
