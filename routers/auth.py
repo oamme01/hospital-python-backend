@@ -132,6 +132,15 @@ async def login_access_token(db:db_dependency,user_form:Annotated[OAuth2Password
         raise HTTPException(status_code=401,detail="not authorized")
     token= create_access_token(user.user_name,user.role.value,user.id,timedelta(minutes=30))
     return {'access_token':token,'token_type':'bearer'}
+
+@router.get("/read_admin",status_code=status.HTTP_200_OK)
+async def read_all_admins(db:db_dependency):
+    admins=db.query(Users).all()
+    if not admins:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="no admins found")
+    return admins
+    
+
     
     
 
