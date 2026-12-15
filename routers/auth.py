@@ -89,9 +89,9 @@ class AdminResponse(BaseModel):
     
 
 @router.post("/create_admin",status_code=status.HTTP_201_CREATED,response_model=AdminResponse)
-def create_admin (db:db_dependency,user_request:AdminDataValidation,user:user_dependency):
-    if user.get('role') != UserRole.ADMIN:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="not authorized")
+def create_admin (db:db_dependency,user_request:AdminDataValidation):
+    # if user.get('role') != UserRole.ADMIN:
+    #     raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="not authorized")
     check_username= db.query(Users).filter(Users.user_name== user_request.user_name).first()
     if check_username:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT,detail="username is already exist")
