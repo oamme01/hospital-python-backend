@@ -89,9 +89,9 @@ class AdminResponse(BaseModel):
     
 
 @router.post("/create_admin",status_code=status.HTTP_201_CREATED,response_model=AdminResponse)
-def create_admin (db:db_dependency,user_request:AdminDataValidation):
-    # if user.get('role') != UserRole.ADMIN:
-    #     raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="not authorized")
+def create_admin (db:db_dependency,user_request:AdminDataValidation,user:user_dependency):
+    if user.get('role') != UserRole.ADMIN:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="not authorized")
     check_username= db.query(Users).filter(Users.user_name== user_request.user_name).first()
     if check_username:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT,detail="username is already exist")
@@ -134,14 +134,14 @@ async def login_access_token(db:db_dependency,user_form:Annotated[OAuth2Password
     return {'access_token':token,'token_type':'bearer'}
 
 @router.get("/read_admin",status_code=status.HTTP_200_OK)
-async def read_all_admins(db:db_dependency):
+async def read_all_admins(db:db_dependency,user:user_dependency):
     admins=db.query(Users).all()
     if not admins:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="no admins found")
     return admins
 
 @router.delete("/delete_admin/{admin_id}",status_code=200)
-async def delete_admin(db:db_dependency,admin_id:int=Path(gt=0)):
+async def delete_admin(db:db_dependency,user:user_dependency,admin_id:int=Path(gt=0)):
     admin=db.query(Users).filter(Users.id == admin_id).first()
     if not admin:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="admin not found")
