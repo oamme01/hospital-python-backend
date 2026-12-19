@@ -35,12 +35,12 @@ class Patients(Base):
     __tablename__ = "patients"
    
     id=Column(Integer,primary_key=True)
-    first_name=Column(String(10),nullable=False)
-    last_name=Column(String(10),nullable=False)
+    first_name=Column(String(100),nullable=False)
+    last_name=Column(String(100),nullable=False)
     gender=Column(Enum(GenderRole),nullable=False)
     address=Column(String(100),nullable=True)
     age=Column(Integer,nullable=True)
-    phone=Column(String(15),unique=True,nullable=False)
+    phone=Column(String(20),unique=True,nullable=False)
     email=Column(String(100),unique=True,nullable=False)
     created_at=Column(DateTime(timezone=True),nullable=False,default=lambda:datetime.now(UTC))
     created_by=Column(Integer,ForeignKey("users.id"),index=True,nullable=True)
@@ -49,11 +49,11 @@ class Doctors(Base):
     __tablename__ = "doctors"
     
     id=Column(Integer,primary_key=True)
-    first_name=Column(String(10),nullable=False)
-    last_name=Column(String(10),nullable=False)
-    speciality=Column(String(10),nullable=False)
-    phone=Column(String(15),unique=True,nullable=False)
-    email=Column(String(15),unique=True,nullable=True)
+    first_name=Column(String(100),nullable=False)
+    last_name=Column(String(100),nullable=False)
+    speciality=Column(String(100),nullable=False)
+    phone=Column(String(20),unique=True,nullable=False)
+    email=Column(String(100),unique=True,nullable=True)
     fees=Column(Integer,nullable=False)
     created_at=Column(DateTime(timezone=True),nullable=False,default=lambda:datetime.now(UTC))
     user_id=Column(Integer,ForeignKey("users.id"),index=True,nullable=True)
@@ -62,13 +62,13 @@ class Users(Base):
     __tablename__ = "users"
     
     id=Column(Integer,primary_key=True)
-    first_name=Column(String(10),nullable=False)
-    last_name=Column(String(10),nullable=False)
-    user_name=Column(String(20),unique=True,nullable=False)
+    first_name=Column(String(100),nullable=False)
+    last_name=Column(String(100),nullable=False)
+    user_name=Column(String(100),unique=True,nullable=False)
     hashed_password=Column(String(255),nullable=False)
     role=Column(Enum(UserRole),nullable=False)
-    email=Column(String(15),unique=True,nullable=False)
-    phone=Column(String(15),unique=True,nullable=False)
+    email=Column(String(100),unique=True,nullable=False)
+    phone=Column(String(20),unique=True,nullable=False)
     created_at=Column(DateTime(timezone=True),nullable=False,default=lambda:datetime.now(UTC))
     
 class DoctorSchedule(Base):
@@ -93,7 +93,7 @@ class PatientAppointments(Base):
     created_at=Column(DateTime(timezone=True),nullable=False,default=lambda:datetime.now(UTC))
     status=Column(Enum(StatusRole),nullable=False,index=True)
     
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine)
     
     
     

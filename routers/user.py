@@ -66,7 +66,7 @@ def create_user (db:db_dependency,user_request:UserDataValidation,user:user_depe
     if check_phone:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT,detail="the phone is already exist")
     if user_request.role == UserRole.ADMIN:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="not authorization")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="no authorization")
         
     
 
